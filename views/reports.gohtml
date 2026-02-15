@@ -1,0 +1,99 @@
+{{define "reports"}}
+<!DOCTYPE html> 
+<html lang="en">
+ <head> 
+{{ template "header". }}
+</head>
+ <body>
+    <div class="d-flex" id="wrapper">
+        
+         {{template "sidemenu" .}}
+            <!-- End of Side -->
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper" style="padding-right: 10px;">
+                <!-- Top navigation-->
+                
+                
+                <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <img src="assets/_imgs/cologo.jpg" style="height:45px;cursor:pointer" alt="logo" id="sidebarToggle">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                        <div class="header">&nbsp;&nbsp;{{.WebName}}</div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                                <li class='nav-item dropdown {{ if (eq ( slice .pgs_ 0 1)  "1")}}  active {{end}}'>
+                                    <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>FEES REPORT</a>
+                                        <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "1-1")}}  active {{end}}' onclick="postto('',{pgs_:'1-1'})"  href='#'> Fee Payments</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "1-2")}}  active {{end}}' onclick="postto('',{pgs_:'1-2'})"  href='#'>Fee Items</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "1-3")}}  active {{end}}' onclick="postto('',{pgs_:'1-3'})"  href='#'>Fee Classes</a>
+                                        </div>
+                                </li>
+                                <li class='nav-item dropdown {{ if (eq ( slice .pgs_ 0 1)  "2")}}  active {{end}}'>
+                                    <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>ACCOUNT REPORTS</a>
+                                        <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-1")}}  active {{end}}' onclick="postto('',{pgs_:'2-1'})"  href='#'>General Ledger Payments</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-2")}}  active {{end}}' onclick="postto('',{pgs_:'2-2'})"  href='#'>Charts of Accounts</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-3")}}  active {{end}}' onclick="postto('',{pgs_:'2-3'})"  href='#'>Income Statements</a>
+                                             <a class='dropdown-item  {{ if (eq .pgs_  "2-4")}}  active {{end}}' onclick="postto('',{pgs_:'2-4'})"  href='#'>Cash Flow</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-5")}}  active {{end}}' onclick="postto('',{pgs_:'2-5'})"  href='#'>Financial Position</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-6")}}  active {{end}}' onclick="postto('',{pgs_:'2-6'})"  href='#'>Trial Balance</a>
+                                        </div>
+                                </li>
+                        </div>
+                    </div>
+                  
+                </nav>
+                
+                <!-- End of Top -->
+              
+                <!-- Page content-->
+                <div class="container-fluid">
+				 <div class="shadow p-3 mb-5 bg-white rounded">
+                    {{ if (eq .pgs_  "1-1")}} 
+                        {{ template "feePayments" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "1-2")}} 
+                        {{ template "feeItems" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "1-3")}} 
+                        {{ template "feeClasses" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-1")}} 
+                        {{ template "generalLedger" .}}
+                    {{end}}
+                    
+                    {{/* {{ if (eq .pgs_  "2-2")}} 
+                        {{ template "chartsAccounts" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-3")}} 
+                        {{ template "incomeStatements" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-4")}} 
+                        {{ template "cashFlow" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-5")}} 
+                        {{ template "financialPosition" .}}
+                    {{end}} */}}
+
+                    {{ if (eq .pgs_  "2-6")}} 
+                        {{ template "trialBalance" .}}
+                    {{end}}
+
+                 
+                 </div> 
+                </div>
+            </div>
+           
+   </div>
+       
+  </body>
+</html>
+{{template "footer" .}}
+{{ end }}

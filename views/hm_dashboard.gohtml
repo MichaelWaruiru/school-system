@@ -1,0 +1,348 @@
+{{define "dashboard"}}
+  <link rel="stylesheet" href="assets/crop/css/cropper.css">
+  <style>
+    .label {
+      cursor: pointer;
+    }
+
+    .progress {
+      display: none;
+      margin-bottom: 1rem;
+    }
+.sr-only{
+	  display: none;
+	}
+    .alert {
+      display: none;
+    }
+#pwd {
+      display: none;
+    }
+
+ .avatar-view {
+    display: block;
+    margin:3% auto 2%;
+    height: 200px;
+    width: 200px;
+    border: 3px solid #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0,0,0,.15);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.avatar-view img {
+    width: 100%;
+}
+    .img-container img {
+      max-width: 100%;
+    }
+  </style>
+   
+  <div class="row">
+ 
+    <div class="modal-header">  
+         <h4 class="modal-title"> My Profile</h4>  
+                   
+         </div>  
+         
+         <form class="row needs-validation" method="post">
+<div class="modal-body">
+       <div class="row">
+        <div class="col-md-3">
+        
+   
+ <div class="form-floating mb-3">
+  <input type="text" class="form-control" name="UserID" id="UserID" placeholder="User Id"  value=""  required="required">
+  <label for="UserID">User Id</label>
+</div>
+<div class="form-floating mb-3">
+  <input type="text" class="form-control" name="FName" id="FName" value="" placeholder="First Name"    required="required" >
+  <label for="FName">First Name</label>
+</div>
+<div class="form-floating mb-3">
+  <input type="text" class="form-control" name="LName"  value="" id="LName" placeholder="Suname" required="required">
+  <label for="LName">Other Names</label>
+</div>
+ 
+ <div class="form-floating mb-3">
+  <input type="text" class="form-control"  value="" name="Phone1" placeholder="Phone " required="required">
+  <label for="Phone1">Phone.</label>
+</div>
+ 
+ 
+  <div class="form-floating mb-3">
+ 
+  <input type="text" name="email"  id="email"  value=""  class="form-control"   required="required">
+      <label for="email">Email </label>
+ </div> 
+  </div>
+ <div class="col-md-3">
+  <div class="form-group row">  
+                          <label for="contactName" >Change Password  <input type="checkbox" name="chpwd" class="chpwd" value="T"  id="chpwd" onchange="fnchpwd()"  /> </label> 
+                        </div>
+                        
+                        <div id="pwd">    
+                       <div class="form-floating mb-3 ">   
+                        <input type="password" class="form-control"  name="curr" id="curr">
+                          <label for="contactName"  >Current Password </label> 
+                      </div>
+                      
+                       <div class="form-floating mb-3 ">                        
+                        <input type="password" class="form-control" name="Pwords"  id="Pwords" >
+                       <label for="contactName"  >New Password </label> 
+                      </div>
+                        <div class="form-floating mb-3 ">   
+                        <input type="password" class="form-control"   onkeyup="validate_password()"  name="Cwords" id="Cwords" >
+                           <label for="contactName"  >Confirm Password  </label>  
+                      </div>
+                      
+                      <span id="wrong_pass_alert"></span>
+                      </div>
+
+    
+ 
+
+   
+  
+   
+ </div>
+ 
+<div class="col-md-3"> 
+       <div class="container">
+ 
+   
+    <label class="label" data-toggle="tooltip" title="Change your Passport">
+     <div class="avatar-view" >
+      <img class="rounded avatar" id="avatar"   src=""  alt="Passport Image">
+      <input type="file" class="sr-only" id="input" name="image" accept="image/*">
+       </div>
+    </label>
+   
+    <div class="progress">
+      <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+    </div>
+    <div class="alert" role="alert"></div>
+    <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalLabel">Crop the image</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="img-container">
+              <img id="image"   >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary close" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="crop">Crop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>   
+</div>
+      </div>
+      <div class="modal-footer">
+        <input type="hidden" name="TrKind" id="TrKind" />  
+        <input type="hidden" name="TransKind" id="TransKind" value="1" />
+        <input type="hidden" name="TransField" id="TransField"  /> 
+         <button class="btn btn-danger" onClick="return fndelete();"  style="display:none" >Delete</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onClick="return ck_rtn();"  >Save</button>
+      </div>
+    </div>
+  </form>
+           
+          
+              
+  </div>
+  
+  
+ 
+ 
+  <script src="assets/crop/js/cropper.js"></script>
+  
+  
+ <script>
+	function fnchpwd(){
+		
+		if(document.getElementById("chpwd").checked){
+		document.getElementById("pwd").style.display="block";  
+        $("#curr").prop('required',true);
+        $("#Pwords").prop('required',true);
+		 $("#Cwords").prop('required',true);
+		}else{
+			document.getElementById("pwd").style.display="none"; 
+			$("#curr").prop('required',false);
+            $("#Pwords").prop('required',false);
+			 $("#Cwords").prop('required',false);
+			}
+		}
+		
+		
+   // Check if passwords match
+$("#Pwords, #Cwords").on("keyup", function () {
+	  $("#Cwords").removeClass('is-invalid');
+    if (
+    $("#Pwords").val() != "" &&
+    $("#Cwords").val() != "" &&
+    $("#Pwords").val() == $("#Cwords").val() ) {
+		// $("#Cwords").setCustomValidity('');
+      //$("#Cwords").addClass('is-valid');
+	
+  }else{
+	   //  $("#Cwords").removeClass('is-valid');
+	   $("#Cwords").addClass('is-invalid')
+	 // $("#Cwords").setCustomValidity('Passwords must match');
+	  }
+});
+
+function ck_rtn(){
+	if(document.getElementById("chpwd").checked){
+	  if (
+    $("#Pwords").val() != "" &&
+    $("#Cwords").val() != "" &&
+    $("#Pwords").val() == $("#Cwords").val() ) {
+	trkind('Save'); return true;
+	
+  } else return false;
+	}else return true;
+ }
+fnchpwd();
+	 </script>   
+<script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var avatar = document.getElementById('avatar');
+      var image = document.getElementById('image');
+      var input = document.getElementById('input');
+      var $progress = $('.progress');
+      var $progressBar = $('.progress-bar');
+      var $alert = $('.alert');
+      var $modal = $('#modal');
+      var cropper;
+	 
+	  
+
+      $('[data-toggle="tooltip"]').tooltip();
+	 
+
+      input.addEventListener('change', function (e) {
+        var files = e.target.files;
+        var done = function (url) {
+          input.value = '';
+          image.src = url;
+          $alert.hide();
+          $modal.modal('show');
+        };
+        var reader;
+        var file;
+        var url;
+
+        if (files && files.length > 0) {
+          file = files[0];
+
+          if (URL) {
+            done(URL.createObjectURL(file));
+          } else if (FileReader) {
+            reader = new FileReader();
+            reader.onload = function (e) {
+              done(reader.result);
+            };
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+
+      $modal.on('shown.bs.modal', function () {
+        cropper = new Cropper(image, {
+          aspectRatio: 1,
+          viewMode: 3,
+        });
+      }).on('hidden.bs.modal', function () {
+        cropper.destroy();
+        cropper = null;
+      });
+
+      document.getElementById('crop').addEventListener('click', function () {
+        var initialAvatarURL;
+        var canvas;
+
+        $modal.modal('hide');
+
+        if (cropper) {
+          canvas = cropper.getCroppedCanvas({
+            width: 160,
+            height: 160,
+          });
+          initialAvatarURL = avatar.src;
+          avatar.src = canvas.toDataURL();
+          $progress.show();
+          $alert.removeClass('alert-success alert-warning');
+          canvas.toBlob(function (blob) {
+            var formData = new FormData();
+
+            formData.append('avatar_file', blob, 'avatar.jpg');
+			formData.append('TrId', '');
+			formData.append('TrKind', '');
+			formData.append('Tbl', '');  
+			formData.append('Tk', 'exts'); 
+            $.ajax('_crop-avatar.php', {
+              method: 'POST',
+              data: formData,
+              processData: false,
+              contentType: false,
+
+              xhr: function () {
+                var xhr = new XMLHttpRequest();
+
+                xhr.upload.onprogress = function (e) {
+                  var percent = '0';
+                  var percentage = '0%';
+
+                  if (e.lengthComputable) {
+                    percent = Math.round((e.loaded / e.total) * 100);
+                    percentage = percent + '%';
+                    $progressBar.width(percentage).attr('aria-valuenow', percent).text(percentage);
+                  }
+                };
+
+                return xhr;
+              },
+
+              success: function () {
+                $alert.show().addClass('alert-success').text('Upload success');
+              },
+
+              error: function () {
+                avatar.src = initialAvatarURL;
+                $alert.show().addClass('alert-warning').text('Upload error');
+              },
+
+              complete: function () {
+                $progress.hide();
+              },
+            });
+          });
+        }
+      });
+    });
+ function restrictInput(e){
+	 alert(ss);
+	// var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        //    if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+	 return false;
+  //   e.preventDefault();
+     }; 
+	 
+	 
+	 $('.close').click( function(){
+		 $('#modal').modal('hide');
+		 });
+  </script>
+
+{{end}}

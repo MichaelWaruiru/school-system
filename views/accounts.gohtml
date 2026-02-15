@@ -1,0 +1,72 @@
+{{define "acc"}}
+<!DOCTYPE html> 
+<html lang="en">
+ <head> 
+{{ template "header". }}
+</head>
+ <body>
+    <div class="d-flex" id="wrapper">
+        
+          {{ template "sidemenu" .}}
+            <!-- End of Side -->
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper" style="padding-right: 10px;">
+                <!-- Top navigation-->
+                
+                
+                  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <img src="assets/_imgs/cologo.jpg" style="height:45px;cursor:pointer" alt="logo" id="sidebarToggle">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                        <div class="header">&nbsp;&nbsp;{{.WebName}}</div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0"> 
+                                <li class='nav-item dropdown {{ if (eq .pgs_  "1-1")}}  active {{end}} {{ if (eq .pgs_  "1-2")}}  active {{end}}'>
+                                    <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>Cash & Bank</a> 
+                                    <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                        <a class='dropdown-item {{ if (eq .pgs_  "1-1")}}  active {{end}} ' href='#' onclick="postto('',{pgs_:'1-1'})" > Bank List</a>
+                                        <a class='dropdown-item {{ if (eq .pgs_  "1-2")}}  active {{end}}   ' href='#' onclick="postto('',{pgs_:'1-2'})" > Currency</a>
+                                    </div></li>
+
+                                    <li class='nav-item dropdown  {{ if (eq .pgs_  "2-1")}}  active {{end}} {{ if (eq .pgs_  "2-2")}}  active {{end}}'>
+                                        <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>Customer & Tenants</a> 
+                                        <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-1")}}  active {{end}}' onclick="postto('',{pgs_:'2-1'})"  href='#'> Customer List</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "2-2")}}  active {{end}}' onclick="postto('',{pgs_:'2-2'})"  href='#'>Tenants List</a>
+                                        </div></li>                              
+                              <li class='nav-item'><a class='nav-link' href='#!'>Suppliers</a></li>                              
+                              <li class="nav-item"><a class="nav-link" href="#!">Ledger Accounts</a></li> 
+                                
+                            </ul>
+                        </div>
+                    </div>
+                  
+                </nav>
+                
+                <!-- End of Top -->
+              
+                <!-- Page content-->
+                <div class="container-fluid">
+				 <div class="shadow p-3 mb-5 bg-white rounded"> 
+
+                   {{ if (eq .pgs_  "1-1")}} 
+                     {{template "banklist" .}}
+                   {{end}}
+                   {{ if (eq .pgs_  "1-2")}} 
+                     {{template "bankCurr" .}}
+                   {{end}}
+                     {{ if (eq .pgs_  "2-2")}} 
+                     {{template "tenlist" .}}
+                   {{end}}
+
+                 
+                 </div> 
+                </div>
+            </div>
+           
+   </div>
+       
+  </body>
+</html>
+{{template "footer" .}}
+{{ end }}

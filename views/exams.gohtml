@@ -1,0 +1,111 @@
+{{define "exams"}}
+<!DOCTYPE html> 
+<html lang="en">
+ <head> 
+{{ template "header". }}
+</head>
+ <body>
+    <div class="d-flex" id="wrapper">
+        
+         {{template "sidemenu" .}}
+            <!-- End of Side -->
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper" style="padding-right: 10px;">
+                <!-- Top navigation-->
+                
+                
+                <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <img src="assets/_imgs/cologo.jpg" style="height:45px;cursor:pointer" alt="logo" id="sidebarToggle">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                        <div class="header">&nbsp;&nbsp;{{.WebName}}</div>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                                <li class='nav-item {{ if (eq .pgs_  "1")}}  active {{end}}'><a class="nav-link" onclick="postto('',{pgs_:'1'})" href="#!">MARKS ENTRY</a></li>
+                                <li class='nav-item dropdown {{ if (eq ( slice .pgs_ 0 1)  "2")}}  active {{end}}'>
+                                <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>OVERALL RESULTS</a>
+                                    <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                        <a class='dropdown-item  {{ if (eq .pgs_  "2-1")}}  active {{end}}' onclick="postto('',{pgs_:'2-1'})"  href='#'> Result Marks</a>
+                                        <a class='dropdown-item  {{ if (eq .pgs_  "2-2")}}  active {{end}}' onclick="postto('',{pgs_:'2-2'})"  href='#'>Result Points</a>
+                                        <a class='dropdown-item  {{ if (eq .pgs_  "2-3")}}  active {{end}}' onclick="postto('',{pgs_:'2-3'})"  href='#'>Result Subjects</a>
+                                        <a class='dropdown-item  {{ if (eq .pgs_  "2-4")}}  active {{end}}' onclick="postto('',{pgs_:'2-4'})"  href='#'>Results Per Subjects</a>
+                                    </div>
+                                </li>
+                                <li class='nav-item {{ if (eq .pgs_  "3")}}  active {{end}}'><a class="nav-link" onclick="postto('',{pgs_:'3'})" href="#!">STUDENT RESULTS</a></li>
+                                <li class='nav-item dropdown {{ if (eq ( slice .pgs_ 0 1)  "4")}}  active {{end}}'>
+                                    <a class='nav-link dropdown-toggle ' id='navbarDropdown' href='#' role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>CBC SYSTEM</a>
+                                        <div class='dropdown-menu dropdown-menu-end' aria-labelledby='navbarDropdown'>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "4-1")}}  active {{end}}' onclick="postto('',{pgs_:'4-1'})"  href='#'>Pre_Primary(PP 1-2)</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "4-2")}}  active {{end}}' onclick="postto('',{pgs_:'4-2'})"  href='#'>Lower Primary(Grade 1-3)</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "4-3")}}  active {{end}}' onclick="postto('',{pgs_:'4-3'})"  href='#'>Upper Primary(Grade 4-6)</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "4-4")}}  active {{end}}' onclick="postto('',{pgs_:'4-4'})"  href='#'>Lower Secondary(Grade 7-9)</a>
+                                            <a class='dropdown-item  {{ if (eq .pgs_  "4-5")}}  active {{end}}' onclick="postto('',{pgs_:'4-5'})"  href='#'>CBC Overall Results</a>
+                                        </div>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                  
+                </nav>
+                
+                <!-- End of Top -->
+              
+                <!-- Page content-->
+                <div class="container-fluid">
+				 <div class="shadow p-3 mb-5 bg-white rounded">
+                    {{ if (eq .pgs_  "1")}} 
+                        {{ template "marksEntry" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-1")}} 
+                        {{ template "resultMarks" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-2")}} 
+                        {{ template "resultPoints" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-3")}} 
+                        {{ template "resultSubjects" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "2-4")}} 
+                        {{ template "resultsPerSubject" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "3")}} 
+                        {{ template "studentResults" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "4-1")}} 
+                        {{ template "prePrimarySubjects" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "4-2")}} 
+                        {{ template "lowerPrimarySubjects" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "4-3")}} 
+                        {{ template "upperPrimarySubjects" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "4-4")}} 
+                        {{ template "lowerSecondarySubjects" .}}
+                    {{end}}
+
+                    {{ if (eq .pgs_  "4-5")}} 
+                        {{ template "overallResults" .}}
+                    {{end}}
+
+                 
+                 </div> 
+                </div>
+            </div>
+           
+   </div>
+       
+  </body>
+</html>
+{{template "footer" .}}
+{{ end }}

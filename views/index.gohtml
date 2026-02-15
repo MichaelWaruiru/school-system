@@ -1,0 +1,104 @@
+{{define "index"}}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{{.WebName}}</title>
+
+<link rel="icon" type="image/x-icon" href="assets/logo.png" /> 
+ <link href="assets/css/styles.css" rel="stylesheet" /> 
+ <link href="assets/css/jquery-ui.css" rel="stylesheet">  
+ <script src="assets/js/jquery-3.6.0.min.js"></script> 
+ <script src="assets/js/jquery-ui.js"></script>  
+
+ <style>
+  .gradient-custom-2 {
+  .gradient-custom-2 {
+  /* fallback for old browsers */
+  background: #330099;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right, #ee7724, #d8363a, #dd3675, #b44593);
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right, #ee7724, #d8363a, #dd3675, #b44593);
+  }
+  
+  @media (min-width: 768px) {
+  .gradient-form {
+  height: 87vh !important;
+  }
+  }
+  @media (min-width: 769px) {
+  .gradient-custom-2 {
+  border-top-right-radius: .3rem;
+  border-bottom-right-radius: .3rem;
+  }
+  }
+   
+  </style>
+</head>
+<div class="d-flex" id="wrapper">
+  <div id="page-content-wrapper">
+    <!-- Top navigation--> 
+    <!-- Page content-->
+    <div class="container-fluid">
+<div class="shadow p-3 mb-5 bg-white rounded">
+    
+   <div class="row">  
+      <section class="h-80 gradient-form" style="background-color: #eee;">
+        <div class="container py-3 h-80">
+          <div class="row d-flex justify-content-center align-items-center h-80">
+            <div class="col-xl-5">
+              <div class="card rounded-3 text-black">
+                <div class="row g-0">
+                  <div class="col-lg-12">
+                    <div class="card-body p-md-2 mx-md-4"> 
+                      <div class="text-center">
+                        <img src="assets/_imgs/cologo.jpg" style="height:85px;" alt="logo">
+                        <h4 class="mt-1 mb-4 pb-1">{{.WebName}}</h4>
+                      </div>
+      
+                       <form   action="" method="POST" >
+                        <p>Please login to your account</p>
+                        <div class="form-outline mb-4">
+                          <input type="TEXT" id="form2Example11" class="form-control"  autocomplete="off"
+                            placeholder="Phone number or email address"  name="inputusername" required/>
+                          <label class="form-label" for="form2Example11">Username</label>
+                        </div>
+                         <div class="form-outline mb-4">
+                          <input type="password" id="form2Example22"  name="inputPassword"  class="form-control" 
+                          placeholder="Password"  required />
+                          <label class="form-label" for="form2Example22">Password</label>
+                        </div>
+                         <div class="text-center pt-1 mb-5 pb-1">
+                          <button class="btn b  btn-primary btn-block text-uppercase gradient-custom-2 mb-3" type="submit">Log in</button>
+                           
+                     </div>
+                      </form>
+      
+                    </div>
+                  </div>
+                   
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+          
+     
+    </div> 
+    </div>
+</div>
+   </div>
+</div>
+
+<body>
+</body>
+</html>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<!-- Core theme JS-->
+<script src="assets/js/scripts.js"></script>
+{{ end }}

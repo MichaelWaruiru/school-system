@@ -1,0 +1,340 @@
+{{define "lowerPrimarySubjects"}}
+<div class="row p-2">
+ 
+
+    <div class="col-md-2">
+
+        Lower Primary Subjects
+        
+    </div>   
+    
+ </div>
+  <script>
+    var vmk=[]; 
+    {{range $idx, $item := .rws}}
+      vmk[vmk.length]={ref1:"{{$item.Ref1}}",ref2:"{{$item.Ref2}}",ref3:"{{$item.Ref3}}", ref4:"{{$item.Ref4}}", ref5:"{{$item.Ref5}}", ref6:"{{$item.Ref6}}", ref7:"{{$item.Ref7}}", ref8:"{{$item.Ref8}}", ref9:"{{$item.Ref9}}", ref10:"{{$item.Ref10}}", ref11:"{{$item.Ref11}}", ref12:"{{$item.Ref12}}", ref13:"{{$item.Ref13}}"}
+    {{ end}}
+  </script>
+
+ <!--table-->
+ <div class="row">
+  <table  border="1" class="table table-striped table-bordered dt-responsive  table-hover"   id="example2" width="100%"   >
+    <thead>
+        <tr>
+          <th width="20%" align="left">Student Name</th>
+          <th width="5%" align="left">Adm. No</th>
+          <th width="10%" align="left">Maths</th>
+          <th width="10%" align="center">English</th>
+          <th width="10%" align="left">Literature</th>
+          <th width="10%" align="center">Kiswahili/Kenya Sign Language</th>
+          <th width="10%" align="left">Religious Education</th>
+          <th width="10%" align="left">Indigenious Language</th>
+          <th width="10%" align="left">Movement & Creative</th>
+          <th width="10%" align="center">Environmental Activities</th>
+          <th width="10%" align="center">Hygiene & Nutrition</th>
+          <th width="10%" align="left">Additional Subjects</th>
+          <th width="5%"  align="center"></th>
+        </tr>
+    </thead> 
+    <tbody>
+    </tbody>
+    </table> 
+ </div>
+ <!-- form-->
+ <div class="row p-2">
+ <div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <form class="row was-validated" method="post"  >
+   <div class="col-md-12">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel">New Subject</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+<div class="modal-body">
+   <div class="row">   
+    <div class="col-md-11">
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="studentName"  id="studentName" placeholder="Student Name" required="required">
+    <label for="studentName">Student Name</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="admNo"  id="admNo" placeholder="Adm. No" required="required">
+    <label for="admNo">Adm. No</label>
+  </div>  
+ <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="maths"  id="maths" placeholder="Maths" required="required">
+    <label for="maths">Maths</label>
+  </div>  
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="english"  id="english" placeholder="English" required="required">
+    <label for="english">English</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="literature"  id="literature" placeholder="Literature" required="required">
+    <label for="literature">Literature</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="kiswahili"  id="kiswahili" placeholder="Kiswahili/Kenya Sign Language" required="required">
+    <label for="kiswahili">Kiswahili/Kenya Sign Language</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="religiousEd"  id="religiousEd" placeholder="CRE/HRE/IRE" required="required">
+    <label for="religiousEd">Religious Ed(CRE/HRE/IRE)</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="indigeniousLanguage"  id="indigeniousLanguage" placeholder="Indigenious Language" required="required">
+    <label for="indigeniousLanguage">Indigenious Language</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="movementCreative"  id="movementCreative" placeholder="Movement &Creative" required="required">
+    <label for="movementCreative">Movement & Creative</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="environmentalActivities"  id="environmentalActivities" placeholder="Environmental Activities" required="required">
+    <label for="environmentalActivities">Environmental Activities</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="hygieneNutrition"  id="hygieneNutrition" placeholder="Hygiene Nutrition" required="required">
+    <label for="hygieneNutritional">Hygiene & Nutrition</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="additionalSubjects"  id="additionalSubjects" placeholder="Additional Subjects" required="required">
+    <label for="additionalSubjects">Additional Subjects</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="total"  id="total" placeholder="Total" required="required">
+    <label for="total">Total</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="average"  id="average" placeholder="Average" required="required">
+    <label for="average">Average</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="points"  id="points" placeholder="Points" required="required">
+    <label for="points">Points</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" name="position"  id="position" placeholder="Position" required="required">
+    <label for="position">Position</label>
+  </div>
+  </div>  
+ </div>
+</div>       
+        <div class="modal-footer">
+          <input type="hidden" name="TrKind" id="TrKind" />  
+          <input type="hidden" name="TransKind" id="TransKind" value="1-1" />
+          <input type="hidden" name="TransField" id="TransField"  /> 
+          
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" onClick="javascript:trkind('Save');"  >Save</button>
+        </div>
+      </div>
+    </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<img src="assets/_imgs/cologo.jpg" id="imgk"  style="display:none">
+
+<script>
+ 
+    var colmn=[ 
+        { "data": "ref2" },
+	    	{ "data": "ref3" },
+        { "data": "ref4" },
+        { "data": "ref5" },
+        { "data": "ref6" },
+        { "data": "ref7" },
+	    	{ "data": "ref8" },
+        { "data": "ref9" },
+        { "data": "ref10" },
+        { "data": "ref11" },
+        { "data": "ref12" },
+        { "data": "ref13" },
+      
+        {
+                    "data": "Inquiry", "bSearchable": false, "bSortable": false, "sWidth": "20px",
+                    "data": function (data) {
+                        return '<a href="#"   onclick="fnedit('+data['ref1']+');"><img src="assets/_imgs/edit.png"></a>'
+                    }
+                }, 
+	  
+    
+            ] ;
+ function fnedit(lk){ 
+	for (var i=0;i< vmk.length;i++) 
+        if(vmk[i]['ref1']==lk){	 
+        var rw=vmk[i];
+    /// // id,bnkCod,bnkNme,bnkExchrt,bnkAdr2,bnkAdr3,bnkPhn,bnkEmail,bnkGlno,bnkGlnme,bnkBfamt,bnkBfdte,bnkRem
+     $('#TransField').val(rw['ref1']); 
+     $('#studentName').val(rw['ref2']);
+     $('#admNo').val(rw['ref3']);
+     $('#maths').val(rw['ref4']);
+     $('#english').val(rw['ref5']);
+     $('#literature').val(rw['ref6']);
+     $('#kiswahili').val(rw['ref7']);
+     $('#religiousEd').val(rw['ref8']);
+     $('#indigenouslanguage').val(rw['ref9']);
+     $('#movementcreative').val(rw['ref10']);
+     $('#environmentalActivities').val(rw['ref11']);
+     $('#hygieneNutrition').val(rw['ref12']);
+     $('#additionalSubjects').val(rw['ref13']);
+ 
+
+    <!--- bnkGlno,bnkGlnme,bnkBfamt,bnkBfdte -->
+
+     fnnewbk();
+     
+     
+     $('.modal-title').html(" Edit "+rw['ref3']);
+     $('#myModal').modal('show'); 
+        }
+	  
+  }
+
+  var flname='Lower Primary Subjects';
+  var tttle='Lower Primary Subjects';
+  var colm=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+   var colmwd=[ '20%', '5%', '10%', '10%', '10%', '10%', '10%', '10%', '10%','10%', '10%','10%' ]; 
+  jQuery(document).ready(function() { 
+   table2 =   $('#example2').DataTable( {
+          dom: 'Bfrtip',	"sPaginationType": "full_numbers",
+              "processing": true,
+              "info": true, 
+        "order": [],
+           dom:  "<'row'<'col-sm-2 text-center'l><'col-sm-4'B><'col-sm-6'f>>" +
+      "<'row'<'col-sm-12'tr>>" +
+      "<'row'<'col-sm-4'i><'col-sm-6'p>>",
+       select: {
+              style: 'multi'
+          },
+          data: vmk,
+          "columns": colmn,
+          buttons: [ 
+      {
+      
+      text:   '<span ><img src="assets/_img/_48/plus.png" style="padding-bottom: 0.25px;  height:25px;"> New Subject</span>', 
+     action: function ( e, dt, node, config ) {
+      $('#TransField').val(0);//cur,des,exchrt
+      $('#studentName').val('');
+      $('#admNo').val('');
+      $('#maths').val('');
+      $('#english').val('');
+      $('#literature').val('');
+      $('#kiswahili').val('');
+      $('#religiousEd').val('');
+      $('#indigenouslanguage').val('');
+      $('#movementcreative').val('');
+      $('#environmentalActivities').val('');
+      $('#hygieneNutrition').val('');
+      $('#additionalSubjects').val('');
+      
+      
+      fnnewbk();
+       $('.modal-title').html("New Subject");
+      $('#myModal').modal('show');
+           }
+  } ,
+             {  extend:  'excelHtml5',
+                          text: '<img src="assets/_imgs/excel.png" class="mgright5" alt="" /> Excel',
+                          titleAttr: 'Export in Excel',
+               filename: flname,
+               title:tttle,
+               exportOptions: {
+                      columns:colm
+                },
+                      },
+              
+              {  extend: 'pdfHtml5',
+                 text: '<img src="assets/_imgs/pdf.png" class="mgright5" alt="" /> PDF',
+                 titleAttr: 'Export in pdf',
+           filename: flname,
+           exportOptions: {
+                      columns:colm
+                },
+              customize : function(doc) {
+                  doc.content[1].table.widths =colmwd;
+          doc.styles.tableHeader.alignment = 'left';
+          //Remove the title created by datatTables
+           doc.content.splice(0,1);
+           var now = new Date();
+           var jsDate = now.getDate()+'-'+(now.getMonth()+1)+'-'+now.getFullYear();
+             // Logo converted to base64
+           var logo = 'data:image/jpeg;base64,'+imageToBase64(document.getElementById('imgk'));  
+              doc.pageMargins = [20,80,20,30]; 
+              doc.defaultStyle.fontSize = 8;
+              // Set the fontsize for the table header
+              doc.styles.tableHeader.fontSize = 8;
+             
+              doc['header']=(function(page, pages) {
+							return [ 
+						   	{columns: [{ image: logo,width:80}],margin:[40,10,0,0] },  
+							  {columns: [{text:tttle}],margin:[40,0] },
+					 
+						 
+							] 
+              });
+              // Create a footer object with 2 columns
+              // Left side: report creation date
+              // Right side: current page and total pages
+              doc['footer']=(function(page, pages) {
+                return {
+                  columns: [
+                    {
+                      alignment: 'left',
+                      text: ['Created on: ', { text: jsDate.toString() }]
+                    },
+                    {
+                      alignment: 'right',
+                      text: ['page ', { text: page.toString() },	' of ',	{ text: pages.toString() }]
+                    }
+                  ],
+                  margin: 20
+                }
+              });
+              // Change dataTable layout (Table styling)
+              // To use predefined layouts uncomment the line below and comment the custom lines below
+              // doc.content[0].layout = 'lightHorizontalLines'; // noBorders , headerLineOnly			   
+              }
+                  }
+          ]
+      } );
+   
+     
+   
+    
+   
+  });
+  function fnnewbk(){
+    if($('#name').val()=='C')
+    $('.pmn').hide(); else $('.pmn').show();
+    }
+  
+    
+    
+   function fndet(kl){
+    vm.forEach(function(rw) {
+   if(rw['AccId']==kl) {
+     $('#TransField').val(rw['AccId']); 
+     $('#code').val();
+     postto('<?php echo $SELF; ?>',{pg27_90:rw['AccId'],Det27_90:rw['code']}); 
+     
+     
+     
+   }
+   
+  });
+   
+    }
+  
+  </script>
+  <script type="text/javascript"> 
+    $( function() {
+      $( ".Trdate").datepicker({ dateFormat:'dd-mm-yy',changeYear: true,changeMonth:true }
+  );
+    } );
+    </script>
+
+{{end}}

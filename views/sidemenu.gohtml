@@ -1,0 +1,41 @@
+  {{ define "sidemenu"}}
+   <div class="border-end bg-white" id="sidebar-wrapper">
+                <div class="sidebar-heading border-bottom bg-light">
+                <ul class="navbar-nav ms-auto mt-2 mt-lg-0"> 
+                                 
+                                <li class="nav-item dropdown">
+                                  <a class="nav-link dropdown-toggle  bg-image" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <div id="prof">
+                                   <div id="profimg">
+                                   <img class="rounded-circle" src="assets/avatar.png" data-holder-rendered="true" height="30px">
+                                   </div>
+                                   <div id="profname">
+                                    <p>{{.userName}}</p> 
+                                   </div>
+                                     
+                                  </div> 
+										</a>
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                        <a class="dropdown-item" href="#!">Profile</a>
+                                        <a class="dropdown-item" href="#!">Settings</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" onclick="postto('/')" href="#">log out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                
+                </div>
+
+                <div class="list-group list-group-flush">
+                    <a class='list-group-item {{ if (eq .curMenu  "1")}}  active {{end}}     list-group-item-action list-group-item-light p-2' onclick='javascript:postto("home")' href='#'> &nbsp;&nbsp; &nbsp;&nbsp; Home </a>
+                    <a class='list-group-item {{ if (eq .curMenu  "3")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("students")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; Students</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "4")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("fees")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; FEES</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "5")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("exams")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; EXAMS</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "6")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("hr")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; HR</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "2")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("acc")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; Accounts</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "7")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("reports")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; Reports</a>
+                    <a class='list-group-item {{ if (eq .curMenu  "8")}}  active {{end}}  list-group-item-action  list-group-item-light p-2'  onclick='javascript:postto("sysUsers")' href='#'> &nbsp;&nbsp;  &nbsp;&nbsp; System Users</a>
+                               
+                </div>
+          </div>
+{{end}}
